@@ -12,10 +12,7 @@ def countries_kb(
             ("Россия", {"country": "Россия"}),
             ("США", {"country": "США"}),
         ]
-    buttons = [
-        InlineKeyboardButton(text=country, callback_data=json.dumps(data))
-        for country, data in countries
-    ]
+    buttons = [InlineKeyboardButton(text=country, callback_data=json.dumps(data)) for country, data in countries]
     button_world = [
         InlineKeyboardButton(
             text="Мир",
