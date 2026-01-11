@@ -1,6 +1,7 @@
 import json
 
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 
 def build_movie_kb(
@@ -10,7 +11,9 @@ def build_movie_kb(
     total: int,
 ) -> InlineKeyboardMarkup:
     """ """
+    builder: InlineKeyboardBuilder = InlineKeyboardBuilder()
     buttons: list[InlineKeyboardButton] = []
+
     if page > 1:
         buttons.append(
             InlineKeyboardButton(
@@ -24,7 +27,7 @@ def build_movie_kb(
                     },
                     separators=(",", ":"),
                 ),
-            )
+            ),
         )
     if page < total:
         buttons.append(
@@ -39,16 +42,13 @@ def build_movie_kb(
                     },
                     separators=(",", ":"),
                 ),
-            )
+            ),
         )
-    button_info = [
+    builder.row(*buttons)
+    builder.row(
         InlineKeyboardButton(
             text=f"{page} из {total} 🎥",
             callback_data="movie_info",
         )
-    ]
-    return (
-        InlineKeyboardMarkup(inline_keyboard=[buttons, button_info])
-        if buttons
-        else InlineKeyboardMarkup(inline_keyboard=[button_info])
     )
+    return builder.as_markup()
