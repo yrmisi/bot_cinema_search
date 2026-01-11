@@ -18,12 +18,18 @@ class SearchMovieNameService(BaseService):
     is_budget: bool = False
 
     @classmethod
-    async def get_movies(cls, movie_name: str, chat_id: int, search_id: str) -> MovieSearchResult:
+    async def get_movies(
+        cls,
+        movie_name: str,
+        chat_id: int,
+        search_id: str,
+        url_subresource: str = "",
+    ) -> MovieSearchResult:
         """ """
         logger.info("Film data processing.")
         query_data: dict[str, str] = {"query": movie_name}
         try:
-            movies_data: list[dict[str, Any]] = get_movies_by_data_api(query_data)
+            movies_data: list[dict[str, Any]] = get_movies_by_data_api(query_data, url_subresource)
         except PoiskkinoAPIError as exc:
             logger.warning(exc.message)
             raise

@@ -52,6 +52,7 @@ async def get_movie_by_name_handler(message: Message, state: FSMContext) -> Mess
             movie_name,
             message.chat.id,
             search_id,
+            "search",
         )
     except SearchMovieNotFoundError as exc:
         logger.error(exc.message)

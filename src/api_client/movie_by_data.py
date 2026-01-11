@@ -10,7 +10,10 @@ from logging_config import get_logger
 logger = get_logger(__name__)
 
 
-def get_movies_by_data_api(add_search_params: dict[str, str]) -> list[dict[str, Any]]:
+def get_movies_by_data_api(
+    add_search_params: dict[str, str],
+    url_subresource: str,
+) -> list[dict[str, Any]]:
     """ """
     logger.info("We receive data via API")
 
@@ -19,7 +22,7 @@ def get_movies_by_data_api(add_search_params: dict[str, str]) -> list[dict[str, 
 
     try:
         response = requests.get(
-            url=settings.poiskkino_api.url_search,
+            url=settings.poiskkino_api.url_base + url_subresource,
             headers=settings.poiskkino_headers,
             params=params,
         )
