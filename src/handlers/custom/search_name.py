@@ -7,7 +7,7 @@ from aiogram.utils.markdown import hbold
 from exceptions import PoiskkinoAPIError, SearchMovieNotFoundError
 from keyboards.inlines import build_movie_kb
 from logging_config import get_logger
-from services import MessageMovieService, SearchMovieNameService
+from services import MessageMovieService, SearchMovieByDataService
 from utils import MovieSearchResult, SearchMovieNameState, build_poster_input, create_search_id
 
 logger = get_logger(__name__)
@@ -48,11 +48,11 @@ async def get_movie_by_name_handler(message: Message, state: FSMContext) -> Mess
         return await message.answer("По этому запросу ничего не нашёл 😔")
     search_id: str = create_search_id()
     try:
-        movie_result: MovieSearchResult = await SearchMovieNameService.get_movies(
-            movie_name,
-            message.chat.id,
-            search_id,
-            "search",
+        movie_result: MovieSearchResult = await SearchMovieByDataService.get_movies(
+            chat_id=message.chat.id,
+            search_id=search_id,
+            movie_name=movie_name,
+            url_subresource="/search",
         )
     except SearchMovieNotFoundError as exc:
         logger.error(exc.message)

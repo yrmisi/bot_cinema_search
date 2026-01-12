@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Any
 
 from api_client import get_movies_by_data_api
@@ -12,7 +13,7 @@ from .base import BaseService
 logger = get_logger(__name__)
 
 
-class SearchMovieNameService(BaseService):
+class SearchMovieByDataService(BaseService):
     """ """
 
     is_budget: bool = False
@@ -20,14 +21,25 @@ class SearchMovieNameService(BaseService):
     @classmethod
     async def get_movies(
         cls,
-        movie_name: str,
         chat_id: int,
         search_id: str,
+        movie_name: str | None = None,
+        country: str = "",
         url_subresource: str = "",
     ) -> MovieSearchResult:
         """ """
         logger.info("Film data processing.")
-        query_data: dict[str, str] = {"query": movie_name}
+        if movie_name:
+            query_data: dict[str, str | int] = {"query": movie_name}
+        else:
+            query_data = {
+                "sortField": "",
+                "sortType": -1,
+                "year": datetime.now().year,
+            }
+            if country != "Мир":
+                query_data |= {"countries.name": country}
+
         try:
             movies_data: list[dict[str, Any]] = get_movies_by_data_api(query_data, url_subresource)
         except PoiskkinoAPIError as exc:

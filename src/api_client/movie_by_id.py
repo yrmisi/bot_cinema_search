@@ -12,10 +12,10 @@ def get_movie_by_id_api(movie_id: int) -> dict[str, Any]:
     """Get a movie or TV series by ID."""
     logger.debug(
         "API URL with a random movie ID: %s",
-        settings.poiskkino_api.url_base + str(movie_id),
+        settings.poiskkino_api.url_base + f"/{movie_id}",
     )
     response = requests.get(
-        url=settings.poiskkino_api.url_base + str(movie_id),
+        url=settings.poiskkino_api.url_base + f"/{movie_id}",
         headers=settings.poiskkino_headers,
     )
     logger.info("data received successfully from the API")

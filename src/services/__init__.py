@@ -1,9 +1,9 @@
 from .message_movie import MessageMovieService
-from .search_movie_by_name import SearchMovieNameService
+from .search_movie_by_data import SearchMovieByDataService
 from .search_random_movie import RandomMovieService
 
 __all__ = [
-    "SearchMovieNameService",
+    "SearchMovieByDataService",
     "RandomMovieService",
     "MessageMovieService",
 ]

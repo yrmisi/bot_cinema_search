@@ -31,7 +31,7 @@ class BaseService:
             budget=cls.get_budget_value(movie),
             rating_imdb=movie["rating"]["imdb"],
             rating_kp=round(movie["rating"]["kp"], 1),
-            countries=", ".join(country["name"] for country in movie["countries"]),
+            countries=cls.get_countries(movie.get("countries")),
             genres=", ".join(genre["name"] for genre in movie["genres"]),
             year=movie["year"],
             chat_id=chat_id,
@@ -72,3 +72,10 @@ class BaseService:
 
         logger.info("The budget value was successfully obtained")
         return f"{value}{currency}"
+
+    @classmethod
+    def get_countries(cls, countries: list[dict[str, str]] | None) -> str:
+        """We get the countries of origin of the film."""
+        if countries is None:
+            return cls.value_unknown
+        return ", ".join(country["name"] for country in countries)

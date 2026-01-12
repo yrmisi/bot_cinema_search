@@ -1,21 +1,23 @@
 import json
-from datetime import date
 
 from aiogram import Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InaccessibleMessage, Message, User
 
-from keyboards.inlines import countries_kb
+from exceptions import PoiskkinoAPIError, SearchMovieNotFoundError
+from keyboards.inlines import build_countries_kb, build_movie_kb
 from logging_config import get_logger
-from utils import NewMovieState
+from services import MessageMovieService, SearchMovieByDataService
+from utils import MovieSearchResult, build_poster_input, create_search_id
 
 logger = get_logger(__name__)
 router = Router()
 
 
 @router.message(Command("new"))
-async def new_movie(message: Message, state: FSMContext):
+async def new_movie(message: Message):
+    """ """
     user: User | None = message.from_user
     if user is None:
         logger.error("User not found")
@@ -26,16 +28,14 @@ async def new_movie(message: Message, state: FSMContext):
         user.full_name,
         user.id,
     )
-    await state.set_state(NewMovieState.movie)
 
-    kb = countries_kb()
+    kb = build_countries_kb()
     await message.answer("Выбери страну для новинок кино.", reply_markup=kb)
-    current_year: int = date.today().year
 
 
 @router.callback_query(lambda call: "country" in call.data)
 async def select_country_callback(callback: CallbackQuery, state: FSMContext):
-
+    """ """
     data = callback.data
 
     if not data:
@@ -56,10 +56,40 @@ async def select_country_callback(callback: CallbackQuery, state: FSMContext):
 
 
 async def get_new_movie_country(message: Message, state: FSMContext):
-    print(1111)
+    """ """
+    user: User | None = message.from_user
+    if user is None:
+        logger.error("User not found")
+        return
+
+    logger.info(
+        "The user (full name - %s, id - %s) has selected a country.",
+        user.full_name,
+        user.id,
+    )
     country = await state.get_value("country")
     await state.clear()
 
     if country is None:
+        await message.answer("Страна не выбрана")
         return
-    await message.answer(text=country)
+
+    search_id: str = create_search_id()
+    try:
+        movie_result: MovieSearchResult = await SearchMovieByDataService.get_movies(
+            chat_id=message.chat.id,
+            search_id=search_id,
+            country=country,
+        )
+    except SearchMovieNotFoundError as exc:
+        logger.error(exc.message)
+        return await message.answer("По этому запросу ничего не нашёл 😔")
+    except PoiskkinoAPIError as exc:
+        logger.warning(exc.message)
+        return await message.answer("🎬 К сожалению, сейчас не удалось найти фильм. Попробуйте снова через пару минут!")
+
+    input_photo = build_poster_input(movie_result.movie.poster_url)
+    message_movie: str = MessageMovieService.get_message_info_movie(movie_result.movie)
+    kb = build_movie_kb(message.chat.id, search_id, 1, movie_result.total_pages)
+
+    await message.answer_photo(photo=input_photo, caption=message_movie, reply_markup=kb)

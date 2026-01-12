@@ -11,7 +11,7 @@ logger = get_logger(__name__)
 
 
 def get_movies_by_data_api(
-    add_search_params: dict[str, str],
+    add_search_params: dict[str, str | int],
     url_subresource: str,
 ) -> list[dict[str, Any]]:
     """ """
@@ -19,6 +19,7 @@ def get_movies_by_data_api(
 
     params: dict[str, int | str] = {"page": 1, "limit": 10} | add_search_params
     logger.debug("Data params: %s", params)
+    print(settings.poiskkino_api.url_base + url_subresource)
 
     try:
         response = requests.get(
