@@ -24,6 +24,7 @@ class PoiskkinoAPIConfig(BaseSettings):
 
     key: Annotated[str | None, Field(alias="API_KEY")] = None
     url_base: str = "https://api.kinopoisk.dev/v1.4/movie"
+    url_custom_search: str = "https://api.kinopoisk.dev/v1/movie/possible-values-by-field"
     poster_not_found: str = BASE_DIR.joinpath("src", "images", "poster_not_found.png").as_posix()
 
     model_config = SettingsConfigDict(

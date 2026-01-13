@@ -7,7 +7,7 @@ from aiogram.enums import ParseMode
 from config import settings
 from database import create_tables, on_shutdown
 from exceptions import TokenNotFoundError
-from handlers.custom import new_movie_router, paginate_router, random_router, search_router
+from handlers.custom import custom_router, new_movie_router, paginate_router, random_router, search_router
 from handlers.default import echo_router, help_router, start_router
 from logging_config import get_logger
 from utils import get_set_commands
@@ -27,6 +27,7 @@ async def main() -> None:
         search_router,
         random_router,
         new_movie_router,
+        custom_router,
         echo_router,
     )
     token: str | None = settings.bot_conf.token

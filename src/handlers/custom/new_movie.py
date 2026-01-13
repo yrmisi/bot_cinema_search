@@ -6,7 +6,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InaccessibleMessage, Message, User
 
 from exceptions import PoiskkinoAPIError, SearchMovieNotFoundError
-from keyboards.inlines import build_countries_kb, build_movie_kb
+from keyboards.inlines import build_kb, build_movie_kb
 from logging_config import get_logger
 from services import MessageMovieService, SearchMovieByDataService
 from utils import MovieSearchResult, build_poster_input, create_search_id
@@ -28,8 +28,14 @@ async def new_movie(message: Message):
         user.full_name,
         user.id,
     )
+    data: list[dict[str, str]] = [
+        {"country": "Россия"},
+        {"country": "США"},
+    ]
+    data_latest_row: dict[str, str] = {"country": "Мир"}
+    key: str = "country"
 
-    kb = build_countries_kb()
+    kb = build_kb(data, data_latest_row, key)
     await message.answer("Выбери страну для новинок кино.", reply_markup=kb)
 
 

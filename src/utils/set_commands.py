@@ -16,6 +16,7 @@ async def get_set_commands(bot: Bot) -> None:
         ("search", "Поиск фильма или сериала по названию"),
         ("random", "Случайный выбор фильма или сериала"),
         ("new", "Новинки кино"),
+        ("custom", "Универсальный поиск кино, сериалов и мультфильмов"),
     )
     commands = [
         BotCommand(command=command, description=description) for command, description in commands_and_description
