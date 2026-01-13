@@ -17,5 +17,7 @@ def build_kb(
         builder.button(text=data[key], callback_data=json.dumps(data))
 
     builder.adjust(row_size)
-    builder.row(InlineKeyboardButton(text=data_latest_row[key], callback_data=json.dumps(data_latest_row)))
+    builder.row(
+        InlineKeyboardButton(text=data_latest_row[key], callback_data=json.dumps(data_latest_row))
+    )
     return builder.as_markup()

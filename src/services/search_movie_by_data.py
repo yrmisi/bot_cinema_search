@@ -51,7 +51,8 @@ class SearchMovieByDataService(BaseService):
             raise SearchMovieNotFoundError()
 
         movies: list[MovieInfo] = [
-            cls.get_movie_info(movie, chat_id, search_id, page) for page, movie in enumerate(movies_data, start=1)
+            cls.get_movie_info(movie, chat_id, search_id, page)
+            for page, movie in enumerate(movies_data, start=1)
         ]
         movie: Movie = await create_movie_db(movies)
         total_pages: int = len(movies_data)

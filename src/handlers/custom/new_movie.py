@@ -92,7 +92,9 @@ async def get_new_movie_country(message: Message, state: FSMContext):
         return await message.answer("По этому запросу ничего не нашёл 😔")
     except PoiskkinoAPIError as exc:
         logger.warning(exc.message)
-        return await message.answer("🎬 К сожалению, сейчас не удалось найти фильм. Попробуйте снова через пару минут!")
+        return await message.answer(
+            "🎬 К сожалению, сейчас не удалось найти фильм. Попробуйте снова через пару минут!"
+        )
 
     input_photo = build_poster_input(movie_result.movie.poster_url)
     message_movie: str = MessageMovieService.get_message_info_movie(movie_result.movie)

@@ -19,7 +19,8 @@ async def get_set_commands(bot: Bot) -> None:
         ("custom", "Универсальный поиск кино, сериалов и мультфильмов"),
     )
     commands = [
-        BotCommand(command=command, description=description) for command, description in commands_and_description
+        BotCommand(command=command, description=description)
+        for command, description in commands_and_description
     ]
     await bot.set_my_commands(commands)
     logger.info("The commands were installed successfully.")

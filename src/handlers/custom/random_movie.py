@@ -36,4 +36,6 @@ async def random_movie_handler(message: Message) -> Message | None:
         return await message.answer_photo(photo=input_photo, caption=message_movie)
     except LimitIterateAPIError as exc:
         logger.warning(exc.message)
-        return await message.answer("🎬 К сожалению, сейчас не удалось найти фильм. Попробуйте снова через пару минут!")
+        return await message.answer(
+            "🎬 К сожалению, сейчас не удалось найти фильм. Попробуйте снова через пару минут!"
+        )

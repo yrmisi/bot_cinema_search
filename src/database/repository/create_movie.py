@@ -16,7 +16,9 @@ def model_fields(
     model_obj: type[Movie] | type[SearchIDMovie],
 ) -> dict[str, str | int | float]:
     """Filters SQLAlchemy model fields."""
-    logger.info("We get the fields specified in the models and filter the resulting dictionary by them.")
+    logger.info(
+        "We get the fields specified in the models and filter the resulting dictionary by them."
+    )
     obj_fields: set[str] = set(inspect(model_obj).columns.keys())
     return {key: val for key, val in data.items() if key in obj_fields}
 

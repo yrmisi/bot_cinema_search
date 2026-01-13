@@ -23,7 +23,8 @@ class BaseService:
         page: int = 1,
     ) -> MovieInfo:
         movie_info: MovieInfo = MovieInfo(
-            poster_url=(movie.get("poster") or {}).get("previewUrl") or settings.poiskkino_api.poster_not_found,
+            poster_url=(movie.get("poster") or {}).get("previewUrl")
+            or settings.poiskkino_api.poster_not_found,
             description=movie.get("description") or "Описание отсутствует",
             name=movie.get("name") or cls.value_unknown,
             movie_or_series="фильм" if movie["type"] == "movie" else "сериал",

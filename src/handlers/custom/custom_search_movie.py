@@ -25,7 +25,9 @@ async def custom_search_handler(message: Message, state: FSMContext):
         user.full_name,
         user.id,
     )
-    get_types_movie: list[dict[str, str]] = CustomSearchMovieService.get_type_or_genre_or_country_movie(value="type")
+    get_types_movie: list[dict[str, str]] = (
+        CustomSearchMovieService.get_type_or_genre_or_country_movie(value="type")
+    )
     data_latest_row: dict[str, str] = {"field": "Stop"}
     key: str = "field"
 

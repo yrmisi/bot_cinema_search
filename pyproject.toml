@@ -21,11 +21,11 @@ dev = [
 [tool.isort]
 # isort settings
 profile = "black"
-line_length = 120
+line_length = 100
 
 [tool.black]
 # Black settings
-line-length = 120
+line-length = 100
 skip-string-normalization = true
 include = "./*.py"
 extend-exclude = '''
