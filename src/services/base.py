@@ -1,7 +1,8 @@
+import json
 from typing import Any
 
 from api_client import get_movie_by_id_api
-from config import settings
+from config import BASE_DIR, settings
 from logging_config import get_logger
 from utils import MovieInfo
 
@@ -33,7 +34,7 @@ class BaseService:
             rating_imdb=movie["rating"]["imdb"],
             rating_kp=round(movie["rating"]["kp"], 1),
             countries=cls.get_countries(movie.get("countries")),
-            genres=", ".join(genre["name"] for genre in movie["genres"]),
+            genres=cls.get_genres(movie.get("genres")),
             year=movie["year"],
             chat_id=chat_id,
             search_id=search_id,
@@ -76,7 +77,21 @@ class BaseService:
 
     @classmethod
     def get_countries(cls, countries: list[dict[str, str]] | None) -> str:
-        """We get the countries of origin of the film."""
+        """Get the countries of origin of the film."""
         if countries is None:
             return cls.value_unknown
         return ", ".join(country["name"] for country in countries)
+
+    @classmethod
+    def get_genres(cls, genres: list[dict[str, str]] | None) -> str:
+        """Gets information about movie genres."""
+        if genres is None:
+            return cls.value_unknown
+        return ", ".join(genre["name"] for genre in genres)
+
+    @staticmethod
+    def translation_titles(title: str) -> str:
+        """We translate names locally."""
+        with BASE_DIR.joinpath("src/locales/titles_ru.json").open(encoding="utf8") as f:
+            titles_map = json.load(f)
+        return titles_map.get(title, title)

@@ -14,10 +14,15 @@ def build_kb(
     builder: InlineKeyboardBuilder = InlineKeyboardBuilder()
 
     for data in call_data:
-        builder.button(text=data[key], callback_data=json.dumps(data))
+        builder.button(
+            text=data[key], callback_data=json.dumps({key: data["slug"]}, separators=(",", ":"))
+        )
 
     builder.adjust(row_size)
     builder.row(
-        InlineKeyboardButton(text=data_latest_row[key], callback_data=json.dumps(data_latest_row))
+        InlineKeyboardButton(
+            text=data_latest_row[key],
+            callback_data=json.dumps({key: data_latest_row["slug"]}, separators=(",", ":")),
+        )
     )
     return builder.as_markup()

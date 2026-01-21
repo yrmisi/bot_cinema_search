@@ -7,7 +7,7 @@ logger = get_logger(__name__)
 
 
 def get_types_genres_countries_movie_api(value: str) -> list[dict[str, str]]:
-    """Get all types of movies from the database."""
+    """Get all types or genres or countries of movies from the database."""
     logger.debug("All %s of movies from the database", value)
 
     params: dict[str, str] = {"field": value}

@@ -37,8 +37,9 @@ class SearchMovieByDataService(BaseService):
                 "sortType": -1,
                 "year": datetime.now().year,
             }
-            if country != "Мир":
-                query_data |= {"countries.name": country}
+            if country != "world":
+                country_name: str = cls.translation_titles(country)
+                query_data |= {"countries.name": country_name}
 
         try:
             movies_data: list[dict[str, Any]] = get_movies_by_data_api(query_data, url_subresource)

@@ -29,10 +29,10 @@ async def new_movie(message: Message):
         user.id,
     )
     data: list[dict[str, str]] = [
-        {"country": "Россия"},
-        {"country": "США"},
+        {"country": "Россия", "slug": "russia"},
+        {"country": "США", "slug": "usa"},
     ]
-    data_latest_row: dict[str, str] = {"country": "Мир"}
+    data_latest_row: dict[str, str] = {"country": "Мир", "slug": "world"}
     key: str = "country"
 
     kb = build_kb(data, data_latest_row, key)
