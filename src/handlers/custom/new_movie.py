@@ -3,7 +3,16 @@ import json
 from aiogram import Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
-from aiogram.types import CallbackQuery, InaccessibleMessage, Message, User
+from aiogram.types import (
+    CallbackQuery,
+    FSInputFile,
+    InaccessibleMessage,
+    InlineKeyboardMarkup,
+    MaybeInaccessibleMessageUnion,
+    Message,
+    URLInputFile,
+    User,
+)
 
 from exceptions import PoiskkinoAPIError, SearchMovieNotFoundError
 from keyboards.inlines import build_kb, build_movie_kb
@@ -16,7 +25,7 @@ router = Router()
 
 
 @router.message(Command("new"))
-async def new_movie(message: Message):
+async def new_movie(message: Message) -> None:
     """ """
     user: User | None = message.from_user
     if user is None:
@@ -35,14 +44,14 @@ async def new_movie(message: Message):
     data_latest_row: dict[str, str] = {"country": "Мир", "slug": "world"}
     key: str = "country"
 
-    kb = build_kb(data, data_latest_row, key)
+    kb: InlineKeyboardMarkup = build_kb(data, data_latest_row, key)
     await message.answer("Выбери страну для новинок кино.", reply_markup=kb)
 
 
 @router.callback_query(lambda call: "country" in call.data)
-async def select_country_callback(callback: CallbackQuery, state: FSMContext):
+async def select_country_callback(callback: CallbackQuery, state: FSMContext) -> None:
     """ """
-    data = callback.data
+    data: str | None = callback.data
 
     if not data:
         await callback.answer("Список стран пуст")
@@ -51,7 +60,7 @@ async def select_country_callback(callback: CallbackQuery, state: FSMContext):
     data_dict: dict[str, str | int] = json.loads(data)
 
     await state.update_data(country=data_dict["country"])
-    msg = callback.message
+    msg: MaybeInaccessibleMessageUnion | None = callback.message
 
     # защита от None и InaccessibleMessage
     if msg is None or isinstance(msg, InaccessibleMessage):
@@ -61,7 +70,7 @@ async def select_country_callback(callback: CallbackQuery, state: FSMContext):
     await get_new_movie_country(msg, state)
 
 
-async def get_new_movie_country(message: Message, state: FSMContext):
+async def get_new_movie_country(message: Message, state: FSMContext) -> Message | None:
     """ """
     user: User | None = message.from_user
     if user is None:
@@ -73,12 +82,11 @@ async def get_new_movie_country(message: Message, state: FSMContext):
         user.full_name,
         user.id,
     )
-    country = await state.get_value("country")
+    country: str | None = await state.get_value("country")
     await state.clear()
 
     if country is None:
-        await message.answer("Страна не выбрана")
-        return
+        return await message.answer("Страна не выбрана")
 
     search_id: str = create_search_id()
     try:
@@ -96,8 +104,13 @@ async def get_new_movie_country(message: Message, state: FSMContext):
             "🎬 К сожалению, сейчас не удалось найти фильм. Попробуйте снова через пару минут!"
         )
 
-    input_photo = build_poster_input(movie_result.movie.poster_url)
+    input_photo: URLInputFile | FSInputFile = build_poster_input(movie_result.movie.poster_url)
     message_movie: str = MessageMovieService.get_message_info_movie(movie_result.movie)
-    kb = build_movie_kb(message.chat.id, search_id, 1, movie_result.total_pages)
+    kb: InlineKeyboardMarkup = build_movie_kb(
+        message.chat.id,
+        search_id,
+        1,
+        movie_result.total_pages,
+    )
 
     await message.answer_photo(photo=input_photo, caption=message_movie, reply_markup=kb)
